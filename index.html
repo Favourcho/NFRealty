@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NF Realty — Africa's Real Estate Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #E8C97A;
+  --dark: #0A0A0A;
+  --dark2: #111318;
+  --dark3: #1A1D25;
+  --card: #13161E;
+  --border: rgba(201,168,76,0.2);
+  --text: #E8E4DA;
+  --muted: #7A7870;
+  --green: #2ECC71;
+  --red: #E74C3C;
+  --blue: #3498DB;
+  --orange: #F39C12;
+  --radius: 12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;}
+
+/* ---- SCROLLBAR ---- */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--dark2);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px;}
+
+/* ---- TOP NAV ---- */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:70px;background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Bebas Neue',cursive;font-size:1.8rem;color:var(--gold);letter-spacing:3px;text-decoration:none;}
+.nav-logo span{color:var(--text);}
+.nav-links{display:flex;align-items:center;gap:0.2rem;}
+.nav-links a,.nav-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:0.88rem;font-weight:500;color:var(--muted);text-decoration:none;transition:all .2s;cursor:pointer;background:none;border:none;font-family:'DM Sans',sans-serif;}
+.nav-links a:hover,.nav-btn:hover{color:var(--text);background:rgba(255,255,255,0.06);}
+.nav-links a.active{color:var(--gold);}
+.nav-cta{background:var(--gold)!important;color:var(--dark)!important;font-weight:600!important;border-radius:8px!important;padding:8px 20px!important;}
+.nav-cta:hover{background:var(--gold-light)!important;transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.hamburger span{width:24px;height:2px;background:var(--text);border-radius:2px;transition:.3s;}
+
+/* ---- HERO ---- */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding-top:70px;}
+.hero-video-bg{position:absolute;inset:0;z-index:0;}
+.hero-slides{position:absolute;inset:0;display:flex;transition:opacity .8s;}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.5s ease-in-out;background-size:cover;background-position:center;}
+.hero-slide.active{opacity:1;}
+.hero-slide:nth-child(1){background-image:url('https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=1600&q=80');}
+.hero-slide:nth-child(2){background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&q=80');}
+.hero-slide:nth-child(3){background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1600&q=80');}
+.hero-slide:nth-child(4){background-image:url('https://images.unsplash.com/photo-1494526585095-c41746248156?w=1600&q=80');}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,10,10,0.88) 0%,rgba(10,10,10,0.6) 50%,rgba(10,10,10,0.75) 100%);z-index:1;}
+.hero-content{position:relative;z-index:2;text-align:center;max-width:900px;padding:2rem;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,168,76,0.15);border:1px solid var(--border);border-radius:50px;padding:6px 18px;font-size:0.8rem;color:var(--gold);margin-bottom:1.5rem;letter-spacing:1px;text-transform:uppercase;}
+.hero-badge::before{content:'';width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,7vw,5.5rem);font-weight:900;line-height:1.05;margin-bottom:1.2rem;letter-spacing:-1px;}
+.hero h1 .gold{color:var(--gold);}
+.hero p{font-size:1.1rem;color:rgba(232,228,218,0.75);max-width:580px;margin:0 auto 2rem;line-height:1.7;}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:var(--dark);padding:14px 32px;border-radius:10px;font-weight:700;font-size:0.95rem;text-decoration:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(201,168,76,0.35);}
+.btn-outline{background:transparent;color:var(--text);padding:14px 32px;border-radius:10px;font-weight:600;font-size:0.95rem;text-decoration:none;border:1.5px solid rgba(232,228,218,0.3);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;display:inline-flex;align-items:center;gap:8px;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{position:relative;z-index:2;display:flex;gap:2px;margin-top:3rem;background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;backdrop-filter:blur(10px);}
+.hero-stat{padding:1.2rem 2rem;text-align:center;flex:1;border-right:1px solid var(--border);}
+.hero-stat:last-child{border-right:none;}
+.hero-stat .num{font-family:'Bebas Neue',cursive;font-size:2rem;color:var(--gold);letter-spacing:1px;}
+.hero-stat .lbl{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+/* COC overlay */
+.coc-banner{position:absolute;bottom:0;left:0;right:0;z-index:3;background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);border-top:1px solid var(--border);padding:12px 2.5rem;display:flex;align-items:center;gap:1.5rem;overflow:hidden;}
+.coc-label{font-family:'Bebas Neue',cursive;font-size:1rem;color:var(--gold);white-space:nowrap;letter-spacing:2px;}
+.coc-ticker{display:flex;gap:3rem;animation:ticker 30s linear infinite;white-space:nowrap;}
+.coc-ticker span{font-size:0.82rem;color:rgba(232,228,218,0.65);display:flex;align-items:center;gap:6px;}
+.coc-ticker span::before{content:'✦';color:var(--gold);font-size:0.7rem;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}};
+
+/* ---- SECTION BASE ---- */
+section{padding:5rem 2.5rem;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:3px;color:var(--gold);font-weight:600;margin-bottom:0.6rem;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:1rem;line-height:1.2;}
+.section-sub{color:var(--muted);font-size:1rem;max-width:520px;line-height:1.6;margin-bottom:3rem;}
+.divider{width:50px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:1.5rem;}
+
+/* ---- SCROLLING PRICE TICKER ---- */
+.price-ticker{background:var(--dark2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:14px 0;overflow:hidden;}
+.ticker-inner{display:flex;gap:3rem;animation:ticker 40s linear infinite;}
+.ticker-item{display:flex;align-items:center;gap:10px;white-space:nowrap;}
+.ticker-country{font-size:0.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.ticker-price{font-size:0.9rem;font-weight:600;color:var(--text);}
+.ticker-change.up{color:var(--green);}
+.ticker-change.down{color:var(--red);}
+.ticker-sep{width:1px;height:16px;background:var(--border);}
+
+/* ---- CLASS TIERS ---- */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+.tier-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;position:relative;overflow:hidden;transition:all .3s;cursor:pointer;}
+.tier-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 20px 50px rgba(0,0,0,0.5);}
+.tier-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--tier-color,var(--gold));}
+.tier-card .tier-icon{font-size:2rem;margin-bottom:1rem;}
+.tier-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:.5rem;color:var(--tier-color,var(--gold));}
+.tier-card p{font-size:.87rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
+.tier-card .tier-range{font-size:.8rem;color:var(--text);background:rgba(255,255,255,0.06);border-radius:6px;padding:4px 10px;display:inline-block;}
+
+/* ---- BUILD COST ---- */
+.build-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.building-types{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+.btype-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;cursor:pointer;transition:all .25s;}
+.btype-card.selected,.btype-card:hover{border-color:var(--gold);background:rgba(201,168,76,0.07);}
+.btype-card h4{font-weight:600;font-size:.95rem;margin-bottom:.3rem;}
+.btype-card .price{font-size:.85rem;color:var(--gold);}
+.cost-breakdown{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;}
+.cost-breakdown h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:1.2rem;}
+.cost-item{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.cost-item:last-child{border-bottom:none;}
+.cost-item .label{font-size:.88rem;color:var(--muted);}
+.cost-item .amount{font-weight:600;font-size:.9rem;}
+.cost-bar{height:6px;background:rgba(255,255,255,.07);border-radius:3px;margin-top:.3rem;overflow:hidden;}
+.cost-bar-fill{height:100%;background:var(--gold);border-radius:3px;transition:width .6s ease;}
+.cost-total{background:rgba(201,168,76,.12);border:1px solid var(--border);border-radius:8px;padding:1rem 1.2rem;margin-top:1rem;display:flex;justify-content:space-between;align-items:center;}
+.cost-total .total-lbl{font-size:.85rem;color:var(--muted);}
+.cost-total .total-amt{font-family:'Bebas Neue',cursive;font-size:1.6rem;color:var(--gold);}
+
+/* ---- CALCULATOR ---- */
+.calc-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;max-width:600px;}
+.calc-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.form-group{display:flex;flex-direction:column;gap:.4rem;}
+.form-group label{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.form-group input,.form-group select{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;transition:border .2s;}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold);}
+.form-group select option{background:var(--dark2);}
+.calc-result{background:rgba(201,168,76,.1);border:1px solid var(--border);border-radius:8px;padding:1.2rem;margin-top:1rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;text-align:center;}
+.calc-result .r-val{font-family:'Bebas Neue',cursive;font-size:1.5rem;color:var(--gold);}
+.calc-result .r-lbl{font-size:.75rem;color:var(--muted);text-transform:uppercase;}
+
+/* ---- MAP SECTION ---- */
+.map-section{background:var(--dark2);}
+.map-container{display:grid;grid-template-columns:1fr 320px;gap:2rem;margin-top:2rem;}
+.map-visual{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;min-height:420px;position:relative;}
+.map-placeholder{width:100%;height:420px;position:relative;overflow:hidden;}
+.africa-map{position:relative;display:flex;align-items:center;justify-content:center;}
+.map-overlay-btn{position:absolute;background:rgba(201,168,76,.9);color:var(--dark);border:none;border-radius:6px;padding:6px 12px;font-size:.78rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;animation:mapbob 3s ease-in-out infinite;}
+@keyframes mapbob{0%,100%{transform:translateY(0);}50%{transform:translateY(-4px);}}
+.map-hotspots{display:flex;flex-direction:column;gap:.8rem;}
+.hotspot-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.2rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all .2s;}
+.hotspot-item:hover{border-color:var(--gold);background:rgba(201,168,76,.06);}
+.hotspot-item .loc{font-weight:600;font-size:.9rem;}
+.hotspot-item .country{font-size:.75rem;color:var(--muted);}
+.hotspot-item .hprice{font-size:.95rem;color:var(--gold);font-weight:700;}
+.hot-badge{background:var(--red);color:#fff;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:20px;}
+.up-badge{background:var(--green);color:#fff;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:20px;}
+
+/* ---- VERIFICATION ---- */
+.verify-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+.verify-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;transition:all .3s;}
+.verify-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.verify-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem;}
+.verify-card h3{font-weight:700;font-size:1.05rem;margin-bottom:.5rem;}
+.verify-card p{font-size:.85rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;}
+.verify-steps{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.verify-steps li{font-size:.82rem;color:var(--text);display:flex;align-items:center;gap:.5rem;}
+.verify-steps li::before{content:'✓';color:var(--green);font-weight:700;}
+.upload-zone{border:2px dashed var(--border);border-radius:10px;padding:1.5rem;text-align:center;cursor:pointer;transition:all .2s;background:rgba(255,255,255,.02);margin-top:1rem;}
+.upload-zone:hover{border-color:var(--gold);background:rgba(201,168,76,.04);}
+.upload-zone .uz-icon{font-size:2rem;margin-bottom:.5rem;}
+.upload-zone p{font-size:.82rem;color:var(--muted);}
+
+/* ---- ROI SECTION ---- */
+.roi-wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin-top:2rem;}
+.roi-chart-area{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;}
+.roi-chart-area h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1.5rem;}
+.chart-bars{display:flex;gap:.8rem;align-items:flex-end;height:200px;padding-bottom:.5rem;}
+.chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:.4rem;}
+.chart-bar{width:100%;border-radius:6px 6px 0 0;background:linear-gradient(to top,var(--gold),var(--gold-light));transition:height .8s ease;cursor:pointer;min-height:20px;}
+.chart-bar:hover{background:linear-gradient(to top,var(--gold-light),#FFF3C4);}
+.chart-label{font-size:.7rem;color:var(--muted);text-align:center;}
+.chart-val{font-size:.75rem;font-weight:700;color:var(--text);}
+.roi-inputs{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;}
+.roi-inputs h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1.2rem;}
+.roi-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem;}
+.roi-res-item{background:rgba(255,255,255,.04);border-radius:8px;padding:.8rem;text-align:center;}
+.roi-res-item .rv{font-family:'Bebas Neue',cursive;font-size:1.4rem;color:var(--gold);}
+.roi-res-item .rl{font-size:.72rem;color:var(--muted);text-transform:uppercase;}
+
+/* ---- RISK & SECURITY ---- */
+.risk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2rem;}
+.risk-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;}
+.risk-card h3{font-weight:700;font-size:1.05rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;}
+.risk-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.risk-row:last-child{border-bottom:none;}
+.risk-row .area{font-size:.87rem;}
+.risk-badge{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:20px;}
+.risk-badge.low{background:rgba(46,204,113,.15);color:var(--green);}
+.risk-badge.med{background:rgba(243,156,18,.15);color:var(--orange);}
+.risk-badge.high{background:rgba(231,76,60,.15);color:var(--red);}
+.flood-indicator{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:.4rem 0;}
+.fi-low{background:var(--green);}
+.fi-med{background:var(--orange);}
+.fi-high{background:var(--red);}
+
+/* ---- RENTALS (Zillow-style) ---- */
+.rental-section{background:var(--dark2);}
+.rental-filters{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem;padding:1.2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);}
+.filter-btn{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:6px;padding:6px 14px;font-size:.83rem;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600;}
+.rental-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.rental-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all .3s;}
+.rental-card:hover{transform:translateY(-5px);box-shadow:0 20px 50px rgba(0,0,0,.5);border-color:var(--gold);}
+.rental-img{height:200px;background-size:cover;background-position:center;position:relative;}
+.rental-img .tag{position:absolute;top:12px;left:12px;background:var(--gold);color:var(--dark);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:6px;}
+.rental-img .save{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.5);border:none;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:.2s;}
+.rental-img .save:hover{background:var(--gold);color:var(--dark);}
+.rental-info{padding:1.2rem;}
+.rental-info .price{font-family:'Bebas Neue',cursive;font-size:1.5rem;color:var(--gold);}
+.rental-info .per{font-size:.78rem;color:var(--muted);}
+.rental-info .rname{font-weight:600;font-size:.95rem;margin:.2rem 0 .1rem;}
+.rental-info .rloc{font-size:.8rem;color:var(--muted);margin-bottom:.8rem;}
+.rental-meta{display:flex;gap:1rem;}
+.rental-meta span{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:.3rem;}
+
+/* ---- GOVT PLANS ---- */
+.govt-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:2rem;}
+.govt-card{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:var(--radius);padding:1.5rem;}
+.govt-card .tag{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--gold);font-weight:600;margin-bottom:.5rem;}
+.govt-card h3{font-weight:700;font-size:1rem;margin-bottom:.5rem;}
+.govt-card p{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:.8rem;}
+.govt-card .status{font-size:.78rem;padding:3px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:5px;}
+.status.active{background:rgba(46,204,113,.15);color:var(--green);}
+.status.planned{background:rgba(52,152,219,.15);color:var(--blue);}
+.status.ongoing{background:rgba(243,156,18,.15);color:var(--orange);}
+
+/* ---- REVIEWS ---- */
+.reviews-section{background:var(--dark2);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem;}
+.review-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;transition:all .3s;}
+.review-card:hover{border-color:var(--gold);}
+.review-stars{color:var(--gold);font-size:1rem;margin-bottom:.8rem;}
+.review-text{font-size:.88rem;color:rgba(232,228,218,.8);line-height:1.7;margin-bottom:1.2rem;font-style:italic;}
+.reviewer{display:flex;align-items:center;gap.8rem;gap:.8rem;}
+.reviewer-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;color:var(--dark);}
+.reviewer-name{font-weight:600;font-size:.88rem;}
+.reviewer-loc{font-size:.78rem;color:var(--muted);}
+.reviewer-tag{font-size:.72rem;color:var(--gold);background:rgba(201,168,76,.12);padding:2px 8px;border-radius:20px;}
+
+/* ---- SIDE PANEL ---- */
+.side-panel{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:500;display:flex;flex-direction:column;gap:.5rem;padding-right:0;}
+.sp-btn{background:var(--dark2);border:1px solid var(--border);border-right:none;border-radius:8px 0 0 8px;padding:10px 14px;cursor:pointer;color:var(--text);font-size:.75rem;font-weight:600;font-family:'DM Sans',sans-serif;transition:all .2s;white-space:nowrap;writing-mode:horizontal-tb;display:flex;align-items:center;gap:.4rem;transform:translateX(calc(100% - 44px));transition:transform .3s ease;}
+.sp-btn:hover{transform:translateX(0);background:var(--card);border-color:var(--gold);color:var(--gold);}
+.sp-btn .sp-icon{font-size:1rem;min-width:20px;}
+
+/* ---- CHATBOT ---- */
+.chatbot-toggle{position:fixed;bottom:2rem;right:2rem;z-index:600;width:56px;height:56px;border-radius:50%;background:var(--gold);border:none;cursor:pointer;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(201,168,76,.4);transition:all .2s;}
+.chatbot-toggle:hover{transform:scale(1.1);background:var(--gold-light);}
+.chatbot-window{position:fixed;bottom:6rem;right:2rem;z-index:600;width:340px;background:var(--dark2);border:1px solid var(--border);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);display:none;flex-direction:column;overflow:hidden;}
+.chatbot-window.open{display:flex;}
+.chat-header{background:var(--card);padding:1rem 1.2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.chat-header .ch-info{display:flex;align-items:center;gap:.7rem;}
+.chat-header .ch-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.chat-header .ch-name{font-weight:600;font-size:.9rem;}
+.chat-header .ch-status{font-size:.75rem;color:var(--green);}
+.chat-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:4px;}
+.chat-messages{padding:1rem;height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:.8rem;}
+.chat-msg{max-width:80%;}
+.chat-msg.bot{align-self:flex-start;}
+.chat-msg.user{align-self:flex-end;}
+.chat-bubble{padding:.7rem 1rem;border-radius:12px;font-size:.83rem;line-height:1.5;}
+.chat-msg.bot .chat-bubble{background:var(--card);border:1px solid var(--border);color:var(--text);}
+.chat-msg.user .chat-bubble{background:var(--gold);color:var(--dark);font-weight:500;}
+.chat-input-row{display:flex;gap:.5rem;padding:.8rem;border-top:1px solid var(--border);}
+.chat-input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;}
+.chat-input:focus{border-color:var(--gold);}
+.chat-send{background:var(--gold);border:none;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--dark);transition:.2s;}
+.chat-send:hover{background:var(--gold-light);}
+.chat-quick-btns{display:flex;gap:.4rem;padding:0 .8rem .6rem;flex-wrap:wrap;}
+.quick-btn{background:rgba(201,168,76,.12);border:1px solid var(--border);border-radius:20px;padding:4px 10px;font-size:.73rem;color:var(--gold);cursor:pointer;font-family:'DM Sans',sans-serif;transition:.2s;}
+.quick-btn:hover{background:var(--gold);color:var(--dark);}
+
+/* ---- ABOUT ---- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin-top:2rem;}
+.about-text p{color:var(--muted);line-height:1.8;font-size:.95rem;margin-bottom:1rem;}
+.about-features{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.5rem;}
+.af-item{display:flex;align-items:flex-start;gap:.7rem;}
+.af-icon{font-size:1.2rem;margin-top:.1rem;}
+.af-text h4{font-weight:600;font-size:.9rem;}
+.af-text p{font-size:.8rem;color:var(--muted);}
+.about-visual{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;display:grid;gap:1rem;}
+.about-stat-row{display:flex;justify-content:space-between;align-items:center;padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.about-stat-row:last-child{border-bottom:none;}
+.as-num{font-family:'Bebas Neue',cursive;font-size:1.8rem;color:var(--gold);}
+.as-lbl{font-size:.82rem;color:var(--muted);}
+
+/* ---- FOOTER ---- */
+footer{background:var(--dark2);border-top:1px solid var(--border);padding:3rem 2.5rem 1.5rem;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2.5rem;}
+.footer-brand .logo{font-family:'Bebas Neue',cursive;font-size:1.8rem;color:var(--gold);letter-spacing:3px;}
+.footer-brand p{font-size:.85rem;color:var(--muted);line-height:1.6;margin-top:.5rem;max-width:240px;}
+.footer-col h4{font-weight:700;font-size:.9rem;margin-bottom:1rem;color:var(--text);}
+.footer-col a{display:block;font-size:.83rem;color:var(--muted);text-decoration:none;margin-bottom:.6rem;transition:color .2s;}
+.footer-col a:hover{color:var(--gold);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:1.5rem;border-top:1px solid var(--border);}
+.footer-bottom p{font-size:.8rem;color:var(--muted);}
+.footer-tags{display:flex;gap:.5rem;}
+.footer-tag{font-size:.72rem;background:rgba(201,168,76,.1);color:var(--gold);padding:3px 10px;border-radius:20px;}
+
+/* ---- MODAL ---- */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:900;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--dark2);border:1px solid var(--border);border-radius:16px;padding:2.5rem;max-width:520px;width:90%;position:relative;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.2rem;}
+.modal h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:.5rem;}
+.modal p{font-size:.88rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6;}
+.modal-form{display:flex;flex-direction:column;gap:1rem;}
+.modal-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;}
+.modal-tab{flex:1;padding:8px;border-radius:8px;border:1px solid var(--border);background:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.85rem;cursor:pointer;transition:.2s;}
+.modal-tab.active{background:var(--gold);color:var(--dark);border-color:var(--gold);font-weight:600;}
+
+/* ---- REGISTER SECTION ---- */
+.register-section{background:linear-gradient(135deg,var(--dark2) 0%,rgba(201,168,76,.07) 100%);border-top:1px solid var(--border);}
+.register-wrap{max-width:600px;margin:0 auto;text-align:center;}
+.register-wrap .section-title{margin-bottom:.5rem;}
+.register-wrap p{color:var(--muted);margin-bottom:2rem;}
+.register-options{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;}
+.reg-option{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:1.5rem;cursor:pointer;transition:all .2s;text-align:center;}
+.reg-option.selected,.reg-option:hover{border-color:var(--gold);background:rgba(201,168,76,.07);}
+.reg-option .ro-icon{font-size:2rem;margin-bottom:.5rem;}
+.reg-option h4{font-weight:700;font-size:.9rem;margin-bottom:.2rem;}
+.reg-option p{font-size:.78rem;color:var(--muted);}
+
+/* ---- INTERESTING POINTS ---- */
+.points-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:2rem;}
+.point-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;text-align:center;transition:all .25s;}
+.point-card:hover{border-color:var(--gold);transform:translateY(-4px);}
+.point-card .pi{font-size:2rem;margin-bottom:.7rem;}
+.point-card h4{font-weight:700;font-size:.9rem;margin-bottom:.3rem;}
+.point-card p{font-size:.78rem;color:var(--muted);line-height:1.5;}
+
+/* ---- RESPONSIVE ---- */
+@media(max-width:900px){
+  .tiers,.verify-grid,.rental-grid,.reviews-grid,.footer-grid{grid-template-columns:1fr;}
+  .build-grid,.roi-wrap,.about-grid,.map-container{grid-template-columns:1fr;}
+  .risk-grid,.govt-grid,.points-grid{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .hero-stats{flex-wrap:wrap;}
+  .hero-stat{flex:1 1 40%;}
+}
+@media(max-width:600px){
+  section{padding:3rem 1.2rem;}
+  nav{padding:0 1.2rem;}
+  .points-grid,.risk-grid,.govt-grid{grid-template-columns:1fr;}
+  .building-types{grid-template-columns:1fr 1fr;}
+  .calc-row{grid-template-columns:1fr;}
+  .rental-grid{grid-template-columns:1fr;}
+  .tiers{grid-template-columns:1fr;}
+}
+/* smooth appear */
+.appear{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease;}
+.appear.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav id="topnav">
+  <a href="#" class="nav-logo">NF <span>REALTY</span></a>
+  <div class="nav-links">
+    <a href="#hero" class="active">Home</a>
+    <a href="#about">About</a>
+    <a href="#build-cost">Build Cost</a>
+    <a href="#verification">Verify Land</a>
+    <a href="#rentals">Rentals</a>
+    <a href="#roi">ROI</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contacts">Contact</a>
+    <button class="nav-btn" onclick="openChat()">💬 Need Help</button>
+    <a href="#register" class="nav-links a nav-cta btn-primary" style="text-decoration:none;padding:8px 20px;border-radius:8px;font-size:.88rem;">Register</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero" style="padding:0;">
+  <div class="hero-video-bg">
+    <div class="hero-slides">
+      <div class="hero-slide active"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+      <div class="hero-slide"></div>
+    </div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🌍 Africa's #1 Real Estate Intelligence Platform</div>
+    <h1>Invest Smart.<br><span class="gold">Real Data.</span><br>Real Africa.</h1>
+    <p>From Lagos to Nairobi, Cairo to Cape Town — NF Realty delivers verified land prices, building costs, ROI projections and market intelligence for every class of investor.</p>
+    <div class="hero-btns">
+      <a href="#build-cost" class="btn-primary">🏗️ Explore Build Costs</a>
+      <a href="#verification" class="btn-outline">🔍 Verify a Property</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">54</div><div class="lbl">African Countries</div></div>
+      <div class="hero-stat"><div class="num">12K+</div><div class="lbl">Verified Listings</div></div>
+      <div class="hero-stat"><div class="num">₦0</div><div class="lbl">Free to Start</div></div>
+      <div class="hero-stat"><div class="num">98%</div><div class="lbl">Data Accuracy</div></div>
+    </div>
+  </div>
+  <div class="coc-banner">
+    <div class="coc-label">CODE OF CONDUCT</div>
+    <div style="overflow:hidden;flex:1;">
+      <div class="coc-ticker">
+        <span>Transparency in all property data</span>
+        <span>No fake listings tolerated</span>
+        <span>Equal access for all income classes</span>
+        <span>Verified government data only</span>
+        <span>Privacy of all users protected</span>
+        <span>Ethical investment guidance</span>
+        <span>Anti-corruption reporting system</span>
+        <span>Transparency in all property data</span>
+        <span>No fake listings tolerated</span>
+        <span>Equal access for all income classes</span>
+        <span>Verified government data only</span>
+        <span>Privacy of all users protected</span>
+        <span>Ethical investment guidance</span>
+        <span>Anti-corruption reporting system</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE TICKER -->
+<div class="price-ticker">
+  <div style="overflow:hidden;">
+    <div class="ticker-inner" id="priceTicker">
+      <div class="ticker-item"><span class="ticker-country">🇳🇬 Lagos</span><span class="ticker-price">₦850K–₦5M/sqm</span><span class="ticker-change up">▲ 12%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇿🇦 Cape Town</span><span class="ticker-price">R22K–R65K/sqm</span><span class="ticker-change up">▲ 8%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇰🇪 Nairobi</span><span class="ticker-price">KSh 85K–280K/sqm</span><span class="ticker-change up">▲ 15%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇪🇬 Cairo</span><span class="ticker-price">EGP 12K–45K/sqm</span><span class="ticker-change down">▼ 3%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇬🇭 Accra</span><span class="ticker-price">GHS 1.2K–8K/sqm</span><span class="ticker-change up">▲ 6%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇪🇹 Addis Ababa</span><span class="ticker-price">ETB 18K–55K/sqm</span><span class="ticker-change up">▲ 9%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇨🇮 Abidjan</span><span class="ticker-price">CFA 350K–1.2M/sqm</span><span class="ticker-change up">▲ 5%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇹🇿 Dar es Salaam</span><span class="ticker-price">TZS 85K–320K/sqm</span><span class="ticker-change up">▲ 11%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇳🇬 Abuja</span><span class="ticker-price">₦650K–₦3.5M/sqm</span><span class="ticker-change up">▲ 7%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇲🇦 Casablanca</span><span class="ticker-price">MAD 9K–28K/sqm</span><span class="ticker-change down">▼ 1%</span></div>
+      <!-- repeat for seamless loop -->
+      <div class="ticker-item"><span class="ticker-country">🇳🇬 Lagos</span><span class="ticker-price">₦850K–₦5M/sqm</span><span class="ticker-change up">▲ 12%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇿🇦 Cape Town</span><span class="ticker-price">R22K–R65K/sqm</span><span class="ticker-change up">▲ 8%</span></div>
+      <div class="ticker-sep"></div>
+      <div class="ticker-item"><span class="ticker-country">🇰🇪 Nairobi</span><span class="ticker-price">KSh 85K–280K/sqm</span><span class="ticker-change up">▲ 15%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- INVESTOR CLASS SECTION -->
+<section id="classes">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Investment Tiers</div>
+      <h2 class="section-title">Built for <em>Every Class</em> of Investor</h2>
+      <div class="divider"></div>
+      <p class="section-sub">Whether you're saving your first ₦500K or deploying $10M, NF Realty has tools, data, and guidance for you.</p>
+    </div>
+    <div class="tiers appear">
+      <div class="tier-card" style="--tier-color:#2ECC71;">
+        <div class="tier-icon">🌱</div>
+        <h3>Starter Class</h3>
+        <p>For first-time investors and low-income buyers. Access affordable plots, small apartments, and land-banking opportunities across secondary cities in Africa.</p>
+        <span class="tier-range">Budget: ₦500K – ₦5M / $400 – $4,000</span>
+        <br/><br/>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.3rem;">
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:var(--green);">✓</span>Mini-flat plots</li>
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:var(--green);">✓</span>Govt housing schemes</li>
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:var(--green);">✓</span>Cooperative land programs</li>
+        </ul>
+      </div>
+      <div class="tier-card" style="--tier-color:#C9A84C;">
+        <div class="tier-icon">🏠</div>
+        <h3>Middle Class</h3>
+        <p>For professionals building wealth through real estate. Get ROI data, rental yield analysis, and off-plan investment tracking across major African cities.</p>
+        <span class="tier-range">Budget: ₦5M – ₦80M / $4,000 – $55,000</span>
+        <br/><br/>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.3rem;">
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:var(--gold);">✓</span>Townhouses & duplexes</li>
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:var(--gold);">✓</span>Rental yield analysis</li>
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:var(--gold);">✓</span>Off-plan tracking</li>
+        </ul>
+      </div>
+      <div class="tier-card" style="--tier-color:#9B59B6;">
+        <div class="tier-icon">🏰</div>
+        <h3>Premium Class</h3>
+        <p>For high-net-worth individuals and institutional investors. Access private listings, commercial real estate data, and cross-border investment intelligence.</p>
+        <span class="tier-range">Budget: ₦80M+ / $55,000+</span>
+        <br/><br/>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.3rem;">
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:#9B59B6;">✓</span>Mansions & estates</li>
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:#9B59B6;">✓</span>Commercial complexes</li>
+          <li style="font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;"><span style="color:#9B59B6;">✓</span>Cross-border deals</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILD COST SECTION -->
+<section id="build-cost" style="background:var(--dark2);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Cost Intelligence</div>
+      <h2 class="section-title">Select Building Type → <span style="color:var(--gold);">See Real Cost Breakdown</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Real, verified construction costs for every building type — broken down by material, labor and trade. No estimates. No fluff.</p>
+    </div>
+    <div class="build-grid appear">
+      <div>
+        <div class="building-types" id="buildingTypes">
+          <div class="btype-card selected" onclick="selectBuilding(this,'Mini Flat','Wiring:₦180K,Plumbing:₦220K,Roofing:₦350K,Flooring:₦150K,Blocks/Structure:₦800K,Finishing:₦300K','2,000,000')">
+            <h4>🏠 Mini Flat</h4><div class="price">From ₦1.5M</div>
+          </div>
+          <div class="btype-card" onclick="selectBuilding(this,'3-Bedroom Bungalow','Wiring:₦380K,Plumbing:₦420K,Roofing:₦650K,Flooring:₦320K,Blocks/Structure:₦2.2M,Finishing:₦680K','4,650,000')">
+            <h4>🏡 3-Bed Bungalow</h4><div class="price">From ₦4M</div>
+          </div>
+          <div class="btype-card" onclick="selectBuilding(this,'Duplex','Wiring:₦580K,Plumbing:₦620K,Roofing:₦950K,Flooring:₦480K,Blocks/Structure:₦3.8M,Finishing:₦1.1M','7,530,000')">
+            <h4>🏘️ Duplex</h4><div class="price">From ₦7M</div>
+          </div>
+          <div class="btype-card" onclick="selectBuilding(this,'Block of Flats (6 units)','Wiring:₦1.2M,Plumbing:₦1.4M,Roofing:₦2.1M,Flooring:₦900K,Blocks/Structure:₦8.5M,Finishing:₦2.8M','16,900,000')">
+            <h4>🏢 Block of Flats</h4><div class="price">From ₦15M</div>
+          </div>
+          <div class="btype-card" onclick="selectBuilding(this,'Commercial Shop','Wiring:₦280K,Plumbing:₦180K,Roofing:₦420K,Flooring:₦220K,Blocks/Structure:₦1.5M,Finishing:₦450K','3,050,000')">
+            <h4>🏪 Commercial Shop</h4><div class="price">From ₦2.5M</div>
+          </div>
+          <div class="btype-card" onclick="selectBuilding(this,'Mansion (5-bed)','Wiring:₦2.5M,Plumbing:₦2.8M,Roofing:₦4.2M,Flooring:₦2.1M,Blocks/Structure:₦18M,Finishing:₦6.5M','36,100,000')">
+            <h4>🏰 Mansion</h4><div class="price">From ₦35M</div>
+          </div>
+          <div class="btype-card" onclick="selectBuilding(this,'Warehouse','Wiring:₦1.8M,Plumbing:₦600K,Roofing:₦3.5M,Flooring:₦1.2M,Blocks/Structure:₦12M,Finishing:₦2M','21,100,000')">
+            <h4>🏭 Warehouse</h4><div class="price">From ₦18M</div>
+          </div>
+          <div class="btype-card" onclick="selectBuilding(this,'Estate Complex (20 units)','Wiring:₦8M,Plumbing:₦9M,Roofing:₦14M,Flooring:₦6M,Blocks/Structure:₦55M,Finishing:₦18M','110,000,000')">
+            <h4>🏗️ Estate Complex</h4><div class="price">From ₦100M</div>
+          </div>
+        </div>
+        <!-- Real Calculator -->
+        <div style="margin-top:1.5rem;">
+          <h3 style="font-weight:700;font-size:1rem;margin-bottom:1rem;color:var(--gold);">🔢 Real Cost Calculator</h3>
+          <div class="calc-wrap">
+            <div class="calc-row">
+              <div class="form-group">
+                <label>Country</label>
+                <select id="calcCountry" onchange="calcCost()">
+                  <option value="1">🇳🇬 Nigeria</option>
+                  <option value="0.6">🇬🇭 Ghana</option>
+                  <option value="1.8">🇰🇪 Kenya</option>
+                  <option value="2.5">🇿🇦 South Africa</option>
+                  <option value="0.5">🇪🇹 Ethiopia</option>
+                  <option value="1.2">🇪🇬 Egypt</option>
+                  <option value="0.9">🇨🇮 Côte d'Ivoire</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Plot Size (sqm)</label>
+                <input type="number" id="calcSize" value="200" onchange="calcCost()" placeholder="e.g. 200"/>
+              </div>
+            </div>
+            <div class="calc-row">
+              <div class="form-group">
+                <label>Quality Grade</label>
+                <select id="calcGrade" onchange="calcCost()">
+                  <option value="0.8">Economy</option>
+                  <option value="1" selected>Standard</option>
+                  <option value="1.5">Premium</option>
+                  <option value="2.2">Luxury</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>No. of Floors</label>
+                <input type="number" id="calcFloors" value="1" min="1" max="20" onchange="calcCost()"/>
+              </div>
+            </div>
+            <div class="calc-result" id="calcResult">
+              <div><div class="r-val" id="crBase">₦2.0M</div><div class="r-lbl">Base Cost</div></div>
+              <div><div class="r-val" id="crTotal">₦2.4M</div><div class="r-lbl">Total Est.</div></div>
+              <div><div class="r-val" id="crPerSqm">₦12K</div><div class="r-lbl">Per Sqm</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cost-breakdown" id="costBreakdown">
+        <h3>Mini Flat — Cost Breakdown</h3>
+        <div id="costItems"></div>
+        <div class="cost-total">
+          <div><div class="total-lbl">Total Estimated Cost</div><div style="font-size:.75rem;color:var(--muted);">Nigeria Standard Grade</div></div>
+          <div class="total-amt" id="totalAmt">₦2,000,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section id="map" style="background:var(--dark);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Interactive Map</div>
+      <h2 class="section-title">🗺️ Africa Land Price <span style="color:var(--gold);">Intelligence</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Explore land prices, hot investment zones and government encumbrances across every African country.</p>
+    </div>
+    <div class="map-container appear">
+      <div class="map-visual">
+        <div class="map-placeholder" style="background:linear-gradient(135deg,#0D1117 0%,#1A2332 100%);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;min-height:420px;">
+          <div style="text-align:center;padding:2rem;">
+            <div style="font-size:3rem;margin-bottom:1rem;">🌍</div>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:.5rem;">Interactive Africa Map</h3>
+            <p style="font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;">Live map powered by NF Realty GIS data — click any country to see land prices, risk zones and investment hotspots.</p>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;max-width:400px;margin:0 auto;">
+              <div style="background:rgba(46,204,113,.15);border:1px solid rgba(46,204,113,.3);border-radius:8px;padding:.7rem;text-align:center;cursor:pointer;font-size:.8rem;color:var(--green);">🟢 Low Risk Zones</div>
+              <div style="background:rgba(231,76,60,.15);border:1px solid rgba(231,76,60,.3);border-radius:8px;padding:.7rem;text-align:center;cursor:pointer;font-size:.8rem;color:var(--red);">🔴 High Risk Zones</div>
+              <div style="background:rgba(201,168,76,.15);border:1px solid var(--border);border-radius:8px;padding:.7rem;text-align:center;cursor:pointer;font-size:.8rem;color:var(--gold);">⭐ Hot Locations</div>
+              <div style="background:rgba(52,152,219,.15);border:1px solid rgba(52,152,219,.3);border-radius:8px;padding:.7rem;text-align:center;cursor:pointer;font-size:.8rem;color:var(--blue);">🏛️ Govt Projects</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="map-hotspots">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1rem;color:var(--gold);">🔥 Hot Investment Locations</h3>
+        <div class="hotspot-item">
+          <div><div class="loc">Lekki Corridor</div><div class="country">Lagos, Nigeria</div></div>
+          <div style="text-align:right;"><div class="hprice">₦3.5M/sqm</div><span class="hot-badge">HOT</span></div>
+        </div>
+        <div class="hotspot-item">
+          <div><div class="loc">Westlands</div><div class="country">Nairobi, Kenya</div></div>
+          <div style="text-align:right;"><div class="hprice">KSh 220K/sqm</div><span class="up-badge">▲ 15%</span></div>
+        </div>
+        <div class="hotspot-item">
+          <div><div class="loc">Cantonments</div><div class="country">Accra, Ghana</div></div>
+          <div style="text-align:right;"><div class="hprice">GHS 6.5K/sqm</div><span class="hot-badge">HOT</span></div>
+        </div>
+        <div class="hotspot-item">
+          <div><div class="loc">Sandton</div><div class="country">Johannesburg, SA</div></div>
+          <div style="text-align:right;"><div class="hprice">R58K/sqm</div><span class="up-badge">▲ 8%</span></div>
+        </div>
+        <div class="hotspot-item">
+          <div><div class="loc">Bole Sub-City</div><div class="country">Addis Ababa, ETH</div></div>
+          <div style="text-align:right;"><div class="hprice">ETB 48K/sqm</div><span class="up-badge">▲ 22%</span></div>
+        </div>
+        <div class="hotspot-item">
+          <div><div class="loc">Plateau District</div><div class="country">Abidjan, CI</div></div>
+          <div style="text-align:right;"><div class="hprice">CFA 1.1M/sqm</div><span class="hot-badge">HOT</span></div>
+        </div>
+        <div class="hotspot-item">
+          <div><div class="loc">Maitama</div><div class="country">Abuja, Nigeria</div></div>
+          <div style="text-align:right;"><div class="hprice">₦2.8M/sqm</div><span class="up-badge">▲ 7%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VERIFICATION SECTION -->
+<section id="verification" style="background:var(--dark2);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Due Diligence</div>
+      <h2 class="section-title">📂 Land Verification <span style="color:var(--gold);">& Title Check</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Never lose money to fake land documents again. Our verification engine cross-checks government records across Africa.</p>
+    </div>
+    <div class="verify-grid appear">
+      <div class="verify-card">
+        <div class="verify-icon" style="background:rgba(46,204,113,.15);color:var(--green);">📄</div>
+        <h3>Land Title Verification</h3>
+        <p>Cross-reference your Certificate of Occupancy, Deed of Assignment, or Survey Plan against official government land registries.</p>
+        <ul class="verify-steps">
+          <li>Certificate of Occupancy (C of O)</li>
+          <li>Deed of Assignment</li>
+          <li>Survey Plan validation</li>
+          <li>Governor's Consent check</li>
+          <li>Gazette verification</li>
+        </ul>
+        <div class="upload-zone" onclick="alert('Document upload feature — connect to backend API')">
+          <div class="uz-icon">📤</div>
+          <p>Upload land document (PDF, JPG, PNG)</p>
+          <p style="font-size:.75rem;color:var(--gold);margin-top:.3rem;">Click to upload or drag & drop</p>
+        </div>
+      </div>
+      <div class="verify-card">
+        <div class="verify-icon" style="background:rgba(52,152,219,.15);color:var(--blue);">📍</div>
+        <h3>Location Assessment</h3>
+        <p>Get a comprehensive location intelligence report including infrastructure score, flood risk, crime rate and proximity to key amenities.</p>
+        <ul class="verify-steps">
+          <li>Government encumbrance check</li>
+          <li>Flood plain mapping</li>
+          <li>Infrastructure score</li>
+          <li>Proximity to amenities</li>
+          <li>Future development plans</li>
+        </ul>
+        <div style="margin-top:1rem;">
+          <div class="form-group" style="margin-bottom:.8rem;">
+            <label>Enter Location / Coordinates</label>
+            <input type="text" placeholder="e.g. Lekki Phase 1, Lagos" style="background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;width:100%;"/>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;font-size:.85rem;padding:10px;">🔍 Assess Location</button>
+        </div>
+      </div>
+      <div class="verify-card">
+        <div class="verify-icon" style="background:rgba(201,168,76,.15);color:var(--gold);">🏛️</div>
+        <h3>Government Incumbrance</h3>
+        <p>Check if a property is under government acquisition, road setback, power line easement, or any other statutory restriction.</p>
+        <ul class="verify-steps">
+          <li>Acquisition notice check</li>
+          <li>Road setback verification</li>
+          <li>Power line easement</li>
+          <li>Waterway buffer check</li>
+          <li>Zoning classification</li>
+        </ul>
+        <div style="margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;">
+          <div style="background:rgba(46,204,113,.1);border:1px solid rgba(46,204,113,.2);border-radius:8px;padding:.7rem;text-align:center;font-size:.75rem;color:var(--green);">✅ Free & Clear</div>
+          <div style="background:rgba(231,76,60,.1);border:1px solid rgba(231,76,60,.2);border-radius:8px;padding:.7rem;text-align:center;font-size:.75rem;color:var(--red);">⚠️ Encumbered</div>
+          <div style="background:rgba(243,156,18,.1);border:1px solid rgba(243,156,18,.2);border-radius:8px;padding:.7rem;text-align:center;font-size:.75rem;color:var(--orange);">🟡 Disputed</div>
+          <div style="background:rgba(52,152,219,.1);border:1px solid rgba(52,152,219,.2);border-radius:8px;padding:.7rem;text-align:center;font-size:.75rem;color:var(--blue);">🏛️ Govt Use</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISK & SECURITY SECTION -->
+<section id="security" style="background:var(--dark);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Risk Intelligence</div>
+      <h2 class="section-title">Security & <span style="color:var(--gold);">Risk Assessment</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Before you invest, know the full risk profile — flood zones, crime rates, infrastructure quality and future development corridors.</p>
+    </div>
+    <div class="risk-grid appear">
+      <div class="risk-card">
+        <h3>🌊 Flood Risk Areas</h3>
+        <div style="margin-bottom:1rem;">
+          <div style="display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-bottom:.3rem;"><span>Risk Level</span><span>% of Area</span></div>
+          <div class="flood-indicator"><div class="fi-low" style="width:45%;"></div><div class="fi-med" style="width:30%;"></div><div class="fi-high" style="width:25%;"></div></div>
+          <div style="display:flex;gap:1rem;font-size:.72rem;margin-top:.3rem;"><span style="color:var(--green);">■ Low 45%</span><span style="color:var(--orange);">■ Medium 30%</span><span style="color:var(--red);">■ High 25%</span></div>
+        </div>
+        <div class="risk-row"><span class="area">Victoria Island, Lagos</span><span class="risk-badge low">Low</span></div>
+        <div class="risk-row"><span class="area">Badagry, Lagos</span><span class="risk-badge high">High</span></div>
+        <div class="risk-row"><span class="area">Maitama, Abuja</span><span class="risk-badge low">Low</span></div>
+        <div class="risk-row"><span class="area">Westlands, Nairobi</span><span class="risk-badge low">Low</span></div>
+        <div class="risk-row"><span class="area">Accra Low-lying Areas</span><span class="risk-badge high">High</span></div>
+        <div class="risk-row"><span class="area">Cantonments, Accra</span><span class="risk-badge low">Low</span></div>
+      </div>
+      <div class="risk-card">
+        <h3>🚔 Crime Rate by Area</h3>
+        <div class="risk-row"><span class="area">Lekki Phase 1, Lagos</span><span class="risk-badge low">Low</span></div>
+        <div class="risk-row"><span class="area">Mushin, Lagos</span><span class="risk-badge high">High</span></div>
+        <div class="risk-row"><span class="area">Sandton, Joburg</span><span class="risk-badge med">Medium</span></div>
+        <div class="risk-row"><span class="area">Cape Town CBD</span><span class="risk-badge high">High</span></div>
+        <div class="risk-row"><span class="area">Westlands, Nairobi</span><span class="risk-badge low">Low</span></div>
+        <div class="risk-row"><span class="area">Maitama, Abuja</span><span class="risk-badge low">Low</span></div>
+        <div class="risk-row"><span class="area">Bole, Addis Ababa</span><span class="risk-badge low">Low</span></div>
+      </div>
+      <div class="risk-card">
+        <h3>🛣️ Infrastructure & Roads</h3>
+        <div class="risk-row"><span class="area">Lekki-Epe Expressway</span><span class="risk-badge low">Excellent</span></div>
+        <div class="risk-row"><span class="area">Badagry Expressway</span><span class="risk-badge med">Moderate</span></div>
+        <div class="risk-row"><span class="area">Thika Superhighway, KE</span><span class="risk-badge low">Excellent</span></div>
+        <div class="risk-row"><span class="area">N1 Highway, SA</span><span class="risk-badge low">Excellent</span></div>
+        <div class="risk-row"><span class="area">Ring Road, Accra</span><span class="risk-badge med">Moderate</span></div>
+        <div class="risk-row"><span class="area">Kano-Maiduguri Rd</span><span class="risk-badge high">Poor</span></div>
+      </div>
+      <div class="risk-card">
+        <h3>🏛️ Future Government Projects</h3>
+        <div class="risk-row"><span class="area" style="font-size:.82rem;">Lekki Deep Sea Port, Lagos</span><span class="risk-badge low">Active</span></div>
+        <div class="risk-row"><span class="area" style="font-size:.82rem;">Nairobi Expressway Phase 2</span><span class="risk-badge low">Active</span></div>
+        <div class="risk-row"><span class="area" style="font-size:.82rem;">Abuja Light Rail Extension</span><span class="risk-badge med">2025</span></div>
+        <div class="risk-row"><span class="area" style="font-size:.82rem;">Cairo New Administrative Capital</span><span class="risk-badge low">Active</span></div>
+        <div class="risk-row"><span class="area" style="font-size:.82rem;">Lagos-Calabar Coastal Hwy</span><span class="risk-badge med">2026</span></div>
+        <div class="risk-row"><span class="area" style="font-size:.82rem;">Addis-Djibouti Railway</span><span class="risk-badge low">Active</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI SECTION -->
+<section id="roi" style="background:var(--dark2);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Return on Investment</div>
+      <h2 class="section-title">📊 ROI Auto-Calculator <span style="color:var(--gold);">with Charts</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Enter your numbers and instantly see projected returns across a 10-year investment horizon.</p>
+    </div>
+    <div class="roi-wrap appear">
+      <div class="roi-chart-area">
+        <h3>Projected Property Value Growth</h3>
+        <div class="chart-bars" id="roiChart">
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:40px;"></div><div class="chart-val">₦5M</div><div class="chart-label">Y1</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:52px;"></div><div class="chart-val">₦6.5M</div><div class="chart-label">Y2</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:68px;"></div><div class="chart-val">₦8.5M</div><div class="chart-label">Y3</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:85px;"></div><div class="chart-val">₦10.6M</div><div class="chart-label">Y4</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:104px;"></div><div class="chart-val">₦13M</div><div class="chart-label">Y5</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:124px;"></div><div class="chart-val">₦15.5M</div><div class="chart-label">Y6</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:147px;"></div><div class="chart-val">₦18.4M</div><div class="chart-label">Y7</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:160px;"></div><div class="chart-val">₦20M</div><div class="chart-label">Y8</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:175px;"></div><div class="chart-val">₦21.9M</div><div class="chart-label">Y9</div></div>
+          <div class="chart-bar-wrap"><div class="chart-bar" style="height:190px;"></div><div class="chart-val">₦23.8M</div><div class="chart-label">Y10</div></div>
+        </div>
+        <p style="font-size:.75rem;color:var(--muted);margin-top:1rem;">* Based on 12% average annual appreciation for Lagos market</p>
+      </div>
+      <div class="roi-inputs">
+        <h3>ROI Calculator</h3>
+        <div class="form-group" style="margin-bottom:.8rem;">
+          <label>Property Purchase Price (₦)</label>
+          <input type="number" id="roiPrice" value="5000000" oninput="calcROI()"/>
+        </div>
+        <div class="form-group" style="margin-bottom:.8rem;">
+          <label>Monthly Rental Income (₦)</label>
+          <input type="number" id="roiRent" value="80000" oninput="calcROI()"/>
+        </div>
+        <div class="form-group" style="margin-bottom:.8rem;">
+          <label>Annual Appreciation (%)</label>
+          <input type="number" id="roiAppreciation" value="12" oninput="calcROI()"/>
+        </div>
+        <div class="form-group" style="margin-bottom:.8rem;">
+          <label>Investment Horizon (years)</label>
+          <input type="number" id="roiYears" value="5" min="1" max="30" oninput="calcROI()"/>
+        </div>
+        <div class="roi-result-grid" id="roiResults">
+          <div class="roi-res-item"><div class="rv" id="roiAnnual">19.2%</div><div class="rl">Annual ROI</div></div>
+          <div class="roi-res-item"><div class="rv" id="roiTotal">₦3.84M</div><div class="rl">Total Rental</div></div>
+          <div class="roi-res-item"><div class="rv" id="roiCapital">₦3.82M</div><div class="rl">Capital Gain</div></div>
+          <div class="roi-res-item"><div class="rv" id="roiNet">₦7.66M</div><div class="rl">Net Return</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RENTALS (Zillow-style) -->
+<section id="rentals" style="background:var(--dark);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Rentals & Listings</div>
+      <h2 class="section-title">🏘️ African Real Estate <span style="color:var(--gold);">Marketplace</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Browse verified rental listings and sale properties across Africa — with pricing transparency you can trust.</p>
+    </div>
+    <div class="rental-filters appear">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">For Rent</button>
+      <button class="filter-btn">For Sale</button>
+      <button class="filter-btn">Short-let</button>
+      <button class="filter-btn">Commercial</button>
+      <button class="filter-btn">Land</button>
+      <select style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:.83rem;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;">
+        <option>🇳🇬 Nigeria</option>
+        <option>🇰🇪 Kenya</option>
+        <option>🇿🇦 South Africa</option>
+        <option>🇬🇭 Ghana</option>
+        <option>🇪🇬 Egypt</option>
+      </select>
+      <select style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:.83rem;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;">
+        <option>Any Price</option>
+        <option>Under ₦500K/mo</option>
+        <option>₦500K–₦2M/mo</option>
+        <option>₦2M+ /mo</option>
+      </select>
+      <select style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:6px;padding:6px 12px;font-size:.83rem;color:var(--muted);font-family:'DM Sans',sans-serif;cursor:pointer;">
+        <option>Any Beds</option>
+        <option>1 Bed</option>
+        <option>2 Beds</option>
+        <option>3+ Beds</option>
+      </select>
+    </div>
+    <div class="rental-grid appear">
+      <div class="rental-card">
+        <div class="rental-img" style="background-image:url('https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80');"><span class="tag">FOR SALE</span><button class="save">♡</button></div>
+        <div class="rental-info">
+          <div><span class="price">₦85,000,000</span></div>
+          <div class="rname">Luxury 4-Bed Duplex</div>
+          <div class="rloc">📍 Lekki Phase 1, Lagos</div>
+          <div class="rental-meta"><span>🛏 4</span><span>🚿 3</span><span>📐 320 sqm</span><span>🚗 2 Parking</span></div>
+        </div>
+      </div>
+      <div class="rental-card">
+        <div class="rental-img" style="background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80');"><span class="tag">FOR RENT</span><button class="save">♡</button></div>
+        <div class="rental-info">
+          <div><span class="price">₦350,000</span><span class="per">/month</span></div>
+          <div class="rname">Modern 3-Bed Flat</div>
+          <div class="rloc">📍 Gwarinpa, Abuja</div>
+          <div class="rental-meta"><span>🛏 3</span><span>🚿 2</span><span>📐 180 sqm</span><span>🔐 Secure</span></div>
+        </div>
+      </div>
+      <div class="rental-card">
+        <div class="rental-img" style="background-image:url('https://images.unsplash.com/photo-1576941089067-2de3c901e126?w=600&q=80');"><span class="tag" style="background:var(--blue);">SHORT-LET</span><button class="save">♡</button></div>
+        <div class="rental-info">
+          <div><span class="price">KSh 15,000</span><span class="per">/night</span></div>
+          <div class="rname">Serviced 2-Bed Apartment</div>
+          <div class="rloc">📍 Westlands, Nairobi</div>
+          <div class="rental-meta"><span>🛏 2</span><span>🚿 2</span><span>📐 95 sqm</span><span>🌊 Pool</span></div>
+        </div>
+      </div>
+      <div class="rental-card">
+        <div class="rental-img" style="background-image:url('https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80');"><span class="tag" style="background:#9B59B6;">LAND</span><button class="save">♡</button></div>
+        <div class="rental-info">
+          <div><span class="price">GHS 280,000</span></div>
+          <div class="rname">Commercial Plot — 1 Acre</div>
+          <div class="rloc">📍 Cantonments, Accra</div>
+          <div class="rental-meta"><span>📐 4,047 sqm</span><span>📄 Freehold</span><span>✅ Verified</span></div>
+        </div>
+      </div>
+      <div class="rental-card">
+        <div class="rental-img" style="background-image:url('https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=600&q=80');"><span class="tag">FOR SALE</span><button class="save">♡</button></div>
+        <div class="rental-info">
+          <div><span class="price">R4,200,000</span></div>
+          <div class="rname">Family Home — 4 Bedrooms</div>
+          <div class="rloc">📍 Fourways, Johannesburg</div>
+          <div class="rental-meta"><span>🛏 4</span><span>🚿 3</span><span>📐 280 sqm</span><span>🌿 Garden</span></div>
+        </div>
+      </div>
+      <div class="rental-card">
+        <div class="rental-img" style="background-image:url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=80');"><span class="tag" style="background:var(--orange);">COMMERCIAL</span><button class="save">♡</button></div>
+        <div class="rental-info">
+          <div><span class="price">EGP 85,000</span><span class="per">/month</span></div>
+          <div class="rname">Grade-A Office Space</div>
+          <div class="rloc">📍 New Cairo, Egypt</div>
+          <div class="rental-meta"><span>📐 450 sqm</span><span>🏢 Floor 8</span><span>🅿️ Parking</span></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <button class="btn-outline">View All 12,000+ Listings →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GOVT PLANS -->
+<section id="govt" style="background:var(--dark2);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Government Intelligence</div>
+      <h2 class="section-title">🏛️ Government Plans & <span style="color:var(--gold);">Development Projects</span></h2>
+      <div class="divider"></div>
+      <p class="section-sub">Know what the government is building before the market does. Identify areas set to appreciate due to public infrastructure investment.</p>
+    </div>
+    <div class="govt-grid appear">
+      <div class="govt-card"><div class="tag">Nigeria — Infrastructure</div><h3>Lagos-Calabar Coastal Highway</h3><p>700km superhighway along Nigeria's coastline connecting Lagos to Calabar, unlocking beachfront real estate across 5 states.</p><span class="status ongoing">🟡 Ongoing — Est. 2027</span></div>
+      <div class="govt-card"><div class="tag">Kenya — Urban Development</div><h3>Nairobi Expressway Phase 2</h3><p>Extension of the Nairobi Expressway to Thika Road, set to reduce commute times and spike property values along the corridor by 40%.</p><span class="status active">🟢 Active — 2025</span></div>
+      <div class="govt-card"><div class="tag">Egypt — New City</div><h3>New Administrative Capital</h3><p>Egypt's new 700 sqkm capital city east of Cairo — the largest new city project in Africa, creating massive investment opportunities.</p><span class="status active">🟢 Active — Phase 3</span></div>
+      <div class="govt-card"><div class="tag">Nigeria — Rail</div><h3>Abuja Light Rail Extension</h3><p>Expansion of Abuja's light rail to underserved districts, with station-area properties historically appreciating 30%+ at announcement.</p><span class="status planned">🔵 Planned — 2026</span></div>
+      <div class="govt-card"><div class="tag">Rwanda — Smart City</div><h3>Kigali Innovation City</h3><p>A 62-hectare technology hub and residential development, anchoring Rwanda's vision as Africa's innovation capital.</p><span class="status active">🟢 Active</span></div>
+      <div class="govt-card"><div class="tag">South Africa — Rail</div><h3>Gautrain Phase 2 Extension</h3><p>Major extension of South Africa's rapid rail network into Soweto, Lanseria and Mamelodi — unlocking dormant residential land.</p><span class="status planned">🔵 Planned — 2027</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERESTING POINTS -->
+<section id="interesting" style="background:var(--dark);">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Market Insights</div>
+      <h2 class="section-title">⭐ Interesting Investment <span style="color:var(--gold);">Points</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="points-grid appear">
+      <div class="point-card"><div class="pi">📈</div><h4>Fastest Growing Markets</h4><p>Ethiopia (+22%), Rwanda (+18%), Nigeria (+15%) — emerging markets with highest appreciation rates in 2024.</p></div>
+      <div class="point-card"><div class="pi">🏖️</div><h4>Beachfront Opportunities</h4><p>Nigeria, Ghana, Mozambique coastlines remain significantly undervalued vs. comparable global coastal markets.</p></div>
+      <div class="point-card"><div class="pi">🌆</div><h4>Urbanisation Wave</h4><p>Africa adds 40,000 new urban residents daily — creating sustained demand for housing across every price point.</p></div>
+      <div class="point-card"><div class="pi">🏭</div><h4>Industrial Zones</h4><p>Special Economic Zones in Egypt, Ethiopia and South Africa offering tax incentives for commercial real estate investment.</p></div>
+      <div class="point-card"><div class="pi">🎓</div><h4>Student Housing</h4><p>University cities like Ibadan, Kumasi and Kampala have massive student housing deficits — high-yield opportunity.</p></div>
+      <div class="point-card"><div class="pi">💡</div><h4>Off-Grid Premium</h4><p>Properties with solar + water systems command 25–40% rental premium in areas with unreliable public utilities.</p></div>
+      <div class="point-card"><div class="pi">🛫</div><h4>Airport Proximity</h4><p>Land within 5km of new airports (Abuja, Nairobi, Accra expansions) historically triples within 5 years of opening.</p></div>
+      <div class="point-card"><div class="pi">🌾</div><h4>Agri-Real Estate</h4><p>Farm land in Uganda, Zambia and Nigeria at 10% of comparable global prices — dual income potential from crops + appreciation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews-section">
+  <div class="section-inner">
+    <div class="appear">
+      <div class="section-label">Community</div>
+      <h2 class="section-title">What Our Users <span style="color:var(--gold);">Are Saying</span></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="reviews-grid appear">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I was about to buy a plot in Ikorodu for ₦2.5M that turned out to be under government acquisition. NF Realty's verification saved me from losing everything."</p>
+        <div class="reviewer"><div class="reviewer-avatar">AO</div><div><div class="reviewer-name">Adebayo Okonkwo</div><div class="reviewer-loc">Lagos, Nigeria</div></div><span class="reviewer-tag" style="margin-left:auto;">Starter Class</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The ROI calculator helped me compare 6 properties across Lagos and Abuja. I made a decision in 2 hours that would have taken months of research."</p>
+        <div class="reviewer"><div class="reviewer-avatar">FK</div><div><div class="reviewer-name">Fatima Kabiru</div><div class="reviewer-loc">Abuja, Nigeria</div></div><span class="reviewer-tag" style="margin-left:auto;">Middle Class</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"The Africa-wide data is genuinely unique. I'm based in Kenya but used NF Realty to evaluate a commercial property in Accra. The flood risk and crime data was invaluable."</p>
+        <div class="reviewer"><div class="reviewer-avatar">JM</div><div><div class="reviewer-name">James Mwangi</div><div class="reviewer-loc">Nairobi, Kenya</div></div><span class="reviewer-tag" style="margin-left:auto;">Premium Class</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"As someone earning minimum wage, I didn't think I could invest in real estate. NF Realty showed me cooperative schemes and affordable plots I never knew existed."</p>
+        <div class="reviewer"><div class="reviewer-avatar">CO</div><div><div class="reviewer-name">Chisom Okafor</div><div class="reviewer-loc">Enugu, Nigeria</div></div><span class="reviewer-tag" style="margin-left:auto;">Starter Class</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Building cost breakdown feature is phenomenal. My contractor quoted me ₦12M for a duplex. NF Realty showed market rates at ₦7.5M. I saved ₦4.5M."</p>
+        <div class="reviewer"><div class="reviewer-avatar">TB</div><div><div class="reviewer-name">Tolulope Badmus</div><div class="reviewer-loc">Ibadan, Nigeria</div></div><span class="reviewer-tag" style="margin-left:auto;">Middle Class</span></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The government projects tracker is outstanding. I invested near the Cairo New Capital before prices exploded. Tripled my money in 3 years based on NF Realty's intelligence."</p>
+        <div class="reviewer"><div class="reviewer-avatar">HM</div><div><div class="reviewer-name">Hassan Mohamed</div><div class="reviewer-loc">Cairo, Egypt</div></div><span class="reviewer-tag" style="margin-left:auto;">Premium Class</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register" class="register-section">
+  <div class="section-inner">
+    <div class="register-wrap appear">
+      <div class="section-label" style="text-align:center;">Join NF Realty</div>
+      <h2 class="section-title">Start Investing <span style="color:var(--gold);">Intelligently</span> Today</h2>
+      <p>Choose your investor class and get access to real data, verified properties, and expert tools — free to start.</p>
+      <div class="register-options">
+        <div class="reg-option" onclick="selectReg(this)">
+          <div class="ro-icon">🌱</div>
+          <h4>Starter</h4>
+          <p>Free forever</p>
+        </div>
+        <div class="reg-option selected" onclick="selectReg(this)">
+          <div class="ro-icon">🏠</div>
+          <h4>Middle Class</h4>
+          <p>₦2,500/month</p>
+        </div>
+        <div class="reg-option" onclick="selectReg(this)">
+          <div class="ro-icon">🏰</div>
+          <h4>Premium</h4>
+          <p>₦9,999/month</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:.8rem;max-width:400px;margin:0 auto;">
+        <input type="text" placeholder="Full Name" style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;width:100%;"/>
+        <input type="email" placeholder="Email Address" style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;width:100%;"/>
+        <input type="tel" placeholder="Phone Number" style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;width:100%;"/>
+        <select style="background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:8px;padding:12px 16px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:.9rem;outline:none;width:100%;">
+          <option value="">Select Your Country</option>
+          <option>🇳🇬 Nigeria</option><option>🇰🇪 Kenya</option><option>🇿🇦 South Africa</option>
+          <option>🇬🇭 Ghana</option><option>🇪🇬 Egypt</option><option>🇪🇹 Ethiopia</option>
+          <option>🇹🇿 Tanzania</option><option>🇺🇬 Uganda</option><option>🇸🇳 Senegal</option>
+          <option>Other African Country</option>
+        </select>
+        <button class="btn-primary" style="width:100%;justify-content:center;font-size:.95rem;padding:14px;">🚀 Create My Account — Free</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--dark);">
+  <div class="section-inner">
+    <div class="about-grid appear">
+      <div class="about-text">
+        <div class="section-label">About NF Realty</div>
+        <h2 class="section-title">Africa's Real Estate <span style="color:var(--gold);">Truth Engine</span></h2>
+        <div class="divider"></div>
+        <p>NF Realty was founded on a simple but powerful idea: every African — regardless of income — deserves access to accurate, unbiased real estate intelligence.</p>
+        <p>Too many people have lost their life savings to fake land documents, inflated contractor prices, and properties under hidden government acquisition. We built NF Realty to end that.</p>
+        <p>Our data is sourced directly from government land registries, verified estate agents, and on-ground surveyors across all 54 African nations.</p>
+        <div class="about-features">
+          <div class="af-item"><div class="af-icon">🔐</div><div class="af-text"><h4>100% Verified Data</h4><p>Cross-checked against government sources</p></div></div>
+          <div class="af-item"><div class="af-icon">🌍</div><div class="af-text"><h4>All 54 Countries</h4><p>Pan-African coverage from day one</p></div></div>
+          <div class="af-item"><div class="af-icon">⚖️</div><div class="af-text"><h4>Class-Inclusive</h4><p>Tools for every income level</p></div></div>
+          <div class="af-item"><div class="af-icon">📡</div><div class="af-text"><h4>Real-Time Prices</h4><p>Updated daily from market sources</p></div></div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <h3 style="font-weight:700;font-size:1rem;margin-bottom:1rem;color:var(--gold);">Platform Statistics</h3>
+        <div class="about-stat-row"><div><div class="as-lbl">Active Users</div></div><div class="as-num">48,200</div></div>
+        <div class="about-stat-row"><div><div class="as-lbl">Verified Listings</div></div><div class="as-num">12,840</div></div>
+        <div class="about-stat-row"><div><div class="as-lbl">Scams Prevented</div></div><div class="as-num">3,200+</div></div>
+        <div class="about-stat-row"><div><div class="as-lbl">Countries Covered</div></div><div class="as-num">54</div></div>
+        <div class="about-stat-row"><div><div class="as-lbl">Total Investment Guided</div></div><div class="as-num">₦42B+</div></div>
+        <div class="about-stat-row"><div><div class="as-lbl">Data Accuracy Rate</div></div><div class="as-num">98%</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" style="background:var(--dark2);">
+  <div class="section-inner">
+    <div class="appear" style="text-align:center;max-width:600px;margin:0 auto;">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Contact <span style="color:var(--gold);">NF Realty</span></h2>
+      <div class="divider" style="margin:0 auto 1.5rem;"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;">
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:.5rem;">📞</div>
+          <div style="font-weight:600;font-size:.9rem;margin-bottom:.3rem;">Call Us</div>
+          <div style="font-size:.82rem;color:var(--muted);">+234 800 NF REALTY</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:.5rem;">✉️</div>
+          <div style="font-weight:600;font-size:.9rem;margin-bottom:.3rem;">Email</div>
+          <div style="font-size:.82rem;color:var(--muted);">hello@nfrealty.africa</div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;">
+          <div style="font-size:1.8rem;margin-bottom:.5rem;">💬</div>
+          <div style="font-weight:600;font-size:.9rem;margin-bottom:.3rem;">Live Chat</div>
+          <div style="font-size:.82rem;color:var(--muted);">Available 24/7</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="openChat()" style="margin:0 auto;display:inline-flex;">💬 Chat with Virtual Assistant</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">NF REALTY</div>
+        <p>Africa's most trusted real estate intelligence platform. Real data. Real prices. Real Africa.</p>
+        <div style="display:flex;gap:.8rem;margin-top:1rem;">
+          <a href="#" style="background:rgba(255,255,255,.07);width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text);font-size:.9rem;transition:.2s;" onmouseover="this.style.background='rgba(201,168,76,.2)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">𝕏</a>
+          <a href="#" style="background:rgba(255,255,255,.07);width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text);font-size:.9rem;transition:.2s;" onmouseover="this.style.background='rgba(201,168,76,.2)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">in</a>
+          <a href="#" style="background:rgba(255,255,255,.07);width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text);font-size:.9rem;transition:.2s;" onmouseover="this.style.background='rgba(201,168,76,.2)'" onmouseout="this.style.background='rgba(255,255,255,.07)'">ig</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#build-cost">Build Costs</a>
+        <a href="#verification">Verify Land</a>
+        <a href="#map">Map</a>
+        <a href="#roi">ROI Calculator</a>
+        <a href="#rentals">Marketplace</a>
+      </div>
+      <div class="footer-col">
+        <h4>Countries</h4>
+        <a href="#">Nigeria</a>
+        <a href="#">Kenya</a>
+        <a href="#">South Africa</a>
+        <a href="#">Ghana</a>
+        <a href="#">Egypt</a>
+        <a href="#">All 54 Nations →</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#about">About Us</a>
+        <a href="#">Code of Conduct</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#contacts">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 NF Realty Africa. All rights reserved.</p>
+      <div class="footer-tags">
+        <span class="footer-tag">54 Countries</span>
+        <span class="footer-tag">Verified Data</span>
+        <span class="footer-tag">Open to All</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- SIDE PANEL -->
+<div class="side-panel">
+  <button class="sp-btn" onclick="openChat()"><span class="sp-icon">🤝</span> Ask for Help</button>
+  <button class="sp-btn" onclick="alert('Build with Me feature — connect a project manager or contractor')"><span class="sp-icon">🏗️</span> Build with Me</button>
+  <button class="sp-btn" onclick="document.getElementById('govt').scrollIntoView({behavior:'smooth'})"><span class="sp-icon">🏛️</span> Government Plans</button>
+  <button class="sp-btn" onclick="document.getElementById('interesting').scrollIntoView({behavior:'smooth'})"><span class="sp-icon">⭐</span> Interesting Points</button>
+</div>
+
+<!-- CHATBOT -->
+<button class="chatbot-toggle" onclick="openChat()" id="chatToggle">🤖</button>
+<div class="chatbot-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="ch-info">
+      <div class="ch-avatar">🤖</div>
+      <div><div class="ch-name">NF Realty AI</div><div class="ch-status">● Online — Virtual Assistant</div></div>
+    </div>
+    <button class="chat-close" onclick="closeChat()">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot"><div class="chat-bubble">👋 Hello! I'm NF Realty's AI assistant. I can help you with land verification, building costs, investment advice, and market data across Africa.<br/><br/>What would you like to know?</div></div>
+  </div>
+  <div class="chat-quick-btns">
+    <button class="quick-btn" onclick="quickChat('What are the cheapest lands in Nigeria?')">Cheapest land?</button>
+    <button class="quick-btn" onclick="quickChat('How do I verify a land title?')">Verify title</button>
+    <button class="quick-btn" onclick="quickChat('Best ROI cities in Africa?')">Best ROI?</button>
+    <button class="quick-btn" onclick="quickChat('How much to build a 3-bedroom bungalow?')">Build costs?</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Ask about any property in Africa..." onkeypress="if(event.key==='Enter')sendChat()"/>
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<script>
+// Hero slideshow
+let slideIdx=0;
+const slides=document.querySelectorAll('.hero-slide');
+setInterval(()=>{slides[slideIdx].classList.remove('active');slideIdx=(slideIdx+1)%slides.length;slides[slideIdx].classList.add('active');},4000);
+
+// Scroll appear
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.12});
+document.querySelectorAll('.appear').forEach(el=>observer.observe(el));
+
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    this.closest('.rental-filters').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// Build cost
+const costs={
+  'Mini Flat':['Wiring:₦180K','Plumbing:₦220K','Roofing:₦350K','Flooring:₦150K','Blocks/Structure:₦800K','Finishing:₦300K'],
+};
+function selectBuilding(el,name,costStr,total){
+  document.querySelectorAll('.btype-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  const cb=document.getElementById('costBreakdown');
+  cb.querySelector('h3').textContent=name+' — Cost Breakdown';
+  const items=costStr.split(',');
+  const pcts=[15,18,28,12,40,22];
+  let html='';
+  items.forEach((item,i)=>{
+    const[label,amount]=item.split(':');
+    const pct=pcts[i]||20;
+    html+=`<div class="cost-item"><div><div class="label">${label}</div><div class="cost-bar"><div class="cost-bar-fill" style="width:${pct}%"></div></div></div><div class="amount">${amount}</div></div>`;
+  });
+  document.getElementById('costItems').innerHTML=html;
+  document.getElementById('totalAmt').textContent='₦'+total;
+  setTimeout(()=>{document.querySelectorAll('.cost-bar-fill').forEach(b=>{const w=b.style.width;b.style.width='0';setTimeout(()=>b.style.width=w,50);});},50);
+}
+// Init breakdown
+selectBuilding(document.querySelector('.btype-card.selected'),'Mini Flat','Wiring:₦180K,Plumbing:₦220K,Roofing:₦350K,Flooring:₦150K,Blocks/Structure:₦800K,Finishing:₦300K','2,000,000');
+
+// Calculator
+function calcCost(){
+  const country=parseFloat(document.getElementById('calcCountry').value)||1;
+  const size=parseFloat(document.getElementById('calcSize').value)||200;
+  const grade=parseFloat(document.getElementById('calcGrade').value)||1;
+  const floors=parseFloat(document.getElementById('calcFloors').value)||1;
+  const base=size*10000*country*grade*floors;
+  const total=base*1.2;
+  const perSqm=total/size;
+  const fmt=v=>v>=1000000?'₦'+(v/1000000).toFixed(1)+'M':v>=1000?'₦'+(v/1000).toFixed(0)+'K':'₦'+v.toFixed(0);
+  document.getElementById('crBase').textContent=fmt(base);
+  document.getElementById('crTotal').textContent=fmt(total);
+  document.getElementById('crPerSqm').textContent=fmt(perSqm);
+}
+calcCost();
+
+// ROI
+function calcROI(){
+  const price=parseFloat(document.getElementById('roiPrice').value)||5000000;
+  const rent=parseFloat(document.getElementById('roiRent').value)||80000;
+  const app=parseFloat(document.getElementById('roiAppreciation').value)||12;
+  const years=parseFloat(document.getElementById('roiYears').value)||5;
+  const totalRent=rent*12*years;
+  const capitalGain=price*Math.pow(1+app/100,years)-price;
+  const netReturn=totalRent+capitalGain;
+  const annualROI=((netReturn/years)/price*100);
+  const fmt=v=>v>=1000000?'₦'+(v/1000000).toFixed(2)+'M':v>=1000?'₦'+(v/1000).toFixed(0)+'K':'₦'+v.toFixed(0);
+  document.getElementById('roiAnnual').textContent=annualROI.toFixed(1)+'%';
+  document.getElementById('roiTotal').textContent=fmt(totalRent);
+  document.getElementById('roiCapital').textContent=fmt(capitalGain);
+  document.getElementById('roiNet').textContent=fmt(netReturn);
+}
+calcROI();
+
+// Register tier
+function selectReg(el){
+  document.querySelectorAll('.reg-option').forEach(r=>r.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// Chat
+function openChat(){
+  document.getElementById('chatWindow').classList.add('open');
+  document.getElementById('chatToggle').style.display='none';
+}
+function closeChat(){
+  document.getElementById('chatWindow').classList.remove('open');
+  document.getElementById('chatToggle').style.display='flex';
+}
+const botReplies={
+  'cheapest':'The most affordable land in Nigeria right now is in Epe (Lagos outskirts) at ₦300K–₦800K per plot, Ibeju-Lekki at ₦500K–₦1.5M, and Badagry at ₦200K–₦600K. Outside Nigeria, Ethiopia and Zambia have some of Africa\'s cheapest farmland.',
+  'verify':'To verify a land title in Nigeria: (1) Check the property at the Land Registry, (2) Get a search report on the title, (3) Verify C of O at the Governor\'s office, (4) Confirm with a surveyor. NF Realty\'s Verification section can help with document upload and cross-checking.',
+  'roi':'The best ROI cities in Africa for 2024 are: 1) Nairobi, Kenya (15–22% annual growth), 2) Addis Ababa, Ethiopia (20–28%), 3) Kigali, Rwanda (18–25%), 4) Lekki, Lagos (12–18%). Student housing in university cities often yields 20%+ rental returns.',
+  'build':'A standard 3-bedroom bungalow in Nigeria costs ₦4M–₦8M depending on location and quality grade. Breakdown: Blocks/Structure ₦2.2M, Roofing ₦650K, Plumbing ₦420K, Wiring ₦380K, Flooring ₦320K, Finishing ₦680K. Use our Build Cost section for a detailed breakdown by type.',
+  'default':'Great question! NF Realty covers land prices, building costs, title verification, ROI calculations, and investment intelligence across all 54 African countries. Try our interactive tools in the sections below, or ask me a specific question about any country or property type.'
+};
+function getReply(msg){
+  msg=msg.toLowerCase();
+  if(msg.includes('cheap')||msg.includes('affordable')||msg.includes('price'))return botReplies.cheapest;
+  if(msg.includes('verify')||msg.includes('title')||msg.includes('document')||msg.includes('valid'))return botReplies.verify;
+  if(msg.includes('roi')||msg.includes('return')||msg.includes('best')||msg.includes('invest'))return botReplies.roi;
+  if(msg.includes('build')||msg.includes('cost')||msg.includes('construct')||msg.includes('bedroom'))return botReplies.build;
+  return botReplies.default;
+}
+function addMsg(text,type){
+  const msgs=document.getElementById('chatMessages');
+  const div=document.createElement('div');
+  div.className='chat-msg '+type;
+  div.innerHTML='<div class="chat-bubble">'+text+'</div>';
+  msgs.appendChild(div);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+function sendChat(){
+  const input=document.getElementById('chatInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  addMsg(msg,'user');
+  input.value='';
+  setTimeout(()=>addMsg(getReply(msg),'bot'),700);
+}
+function quickChat(msg){
+  addMsg(msg,'user');
+  setTimeout(()=>addMsg(getReply(msg),'bot'),700);
+}
+
+// Navbar scroll
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('topnav');
+  nav.style.background=window.scrollY>50?'rgba(10,10,10,0.98)':'rgba(10,10,10,0.92)';
+});
+
+function toggleMenu(){
+  const links=document.querySelector('.nav-links');
+  if(links.style.display==='flex'){links.style.display='none';}
+  else{links.style.cssText='display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--dark2);padding:1rem;border-bottom:1px solid var(--border);';}
+}
+</script>
+</body>
+</html>
